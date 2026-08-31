@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>❤我的日常生活</title>
+  
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="我的日常生活">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <meta name="theme-color" content="#FFF3E6">
+  
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+  <style>
+    :root {
+      --bg-apricot: #FFF3E6;
+      --theme-green: #B8D8C0;
+      --theme-green-light: #EBF4ED;
+      --theme-green-dark: #4A7C59;
+      --card-bg: #FFFFFF;
+      --text-main: #333333;
+      --text-muted: #888888;
+      --border-color: #E8E0D7;
+      --shadow-soft: 0 4px 16px rgba(184, 216, 192, 0.18);
+      --radius-lg: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-apricot);
+      color: var(--text-main);
+      min-height: 100vh;
+      min-height: -webkit-fill-available;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-header {
+      padding-top: max(env(safe-area-inset-top), 12px);
+      padding-left: 14px;
+      padding-right: 14px;
+      padding-bottom: 10px;
+      background: var(--bg-apricot);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(184, 216, 192, 0.2);
+    }
+
+    .app-title-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .app-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #FFD8CC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .app-header-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #4A4A4A;
+    }
+
+    .app-header-date {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.7);
+      padding: 4px 8px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    .main-container {
+      flex: 1;
+      display: flex;
+      height: calc(100vh - 54px);
+      height: calc(100dvh - 54px);
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: 118px;
+      min-width: 118px;
+      background: rgba(255, 255, 255, 0.5);
+      border-right: 1px solid rgba(184, 216, 192, 0.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 8px max(env(safe-area-inset-bottom), 12px) 8px;
+    }
+
+    .sidebar-header {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--theme-green-dark);
+      text-align: center;
+      padding: 4px 0 8px 0;
+      border-bottom: 1px dashed rgba(184, 216, 192, 0.4);
+      margin-bottom: 8px;
+    }
+
+    .task-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .task-list::-webkit-scrollbar {
+      width: 0;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 6px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1.5px solid transparent;
+    }
+
+    .sidebar-item.active {
+      background: #FFFFFF;
+      border-color: var(--theme-green);
+      box-shadow: 0 4px 10px rgba(184, 216, 192, 0.35);
+      transform: translateX(2px);
+    }
+
+    .checkbox {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      border-radius: 5px;
+      border: 1.5px solid var(--theme-green);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .checkbox.checked {
+      background: var(--theme-green);
+      border-color: var(--theme-green);
+    }
+
+    .checkbox-icon {
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .sidebar-task-info {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar-task-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: #4A4A4A;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-task-name.completed {
+      color: var(--text-muted);
+      text-decoration: line-through;
+      opacity: 0.7;
+    }
+
+    .sidebar-task-cycle {
+      font-size: 9px;
+      color: var(--theme-green-dark);
+      margin-top: 1px;
+      opacity: 0.8;
+    }
+
+    .sidebar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(184, 216, 192, 0.4);
+    }
+
+    .btn-action {
+      font-size: 11px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      border: none;
+      background: var(--theme-green-light);
+      color: var(--theme-green-dark);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .content-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px max(env(safe-area-inset-bottom), 24px) 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .task-header-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .task-header-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #333333;
+    }
+
+    .cycle-badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 12px;
+      background: var(--theme-green-light);
+      color: var(--theme-green-dark);
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #4A4A4A;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-title-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--theme-green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .tip-text {
+      font-size: 13px;
+      color: #555555;
+      line-height: 1.5;
+      background: #FAF8F5;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border-left: 3px solid var(--theme-green);
+    }
+
+    .motto-card {
+      text-align: center;
+      padding: 16px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #FAF6F0 100%);
+    }
+
+    .motto-quote {
+      font-size: 14px;
+      font-weight: 500;
+      color: #4A4A4A;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .motto-author {
+      font-size: 11px;
+      color: var(--theme-green-dark);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .status-tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 14px;
+      font-weight: 600;
+    }
+
+    .status-tag.pending {
+      background: #FFF0E6;
+      color: #D97736;
+    }
+
+    .status-tag.done {
+      background: var(--theme-green-light);
+      color: var(--theme-green-dark);
+    }
+
+    .btn-checkin {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      border: none;
+      background: var(--theme-green);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(184, 216, 192, 0.4);
+      margin-top: 14px;
+    }
+
+    .btn-checkin.done {
+      background: #E2ECE4;
+      color: var(--theme-green-dark);
+      box-shadow: none;
+    }
+
+    .remark-input {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      font-size: 12px;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #FAFAFA;
+      resize: none;
+      outline: none;
+    }
+
+    .monk-box {
+      background: #FFF9F2;
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px dashed #F2E3D5;
+    }
+
+    .monk-svg {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+    }
+
+    .weekly-stamps {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .stamp-item {
+      flex: 1;
+      height: 36px;
+      border-radius: 8px;
+      background: #F5EFE8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .stamp-item.active {
+      background: var(--theme-green);
+      color: #FFFFFF;
+    }
+
+    .water-progress-box {
+      background: #F0F7F4;
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .water-bar-bg {
+      height: 16px;
+      background: #E0EFE6;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .water-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #A8DEC0, #73C99B);
+      border-radius: 10px;
+      transition: width 0.4s ease;
+    }
+
+    .quick-water-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-water {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--theme-green);
+      background: #FFFFFF;
+      color: var(--theme-green-dark);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .scalp-care-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .care-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #555555;
+      background: #FAF8F5;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .mask-grid {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .mask-card-item {
+      flex: 1;
+      padding: 10px;
+      background: #FFF5F7;
+      border-radius: 10px;
+      border: 1px solid #FFE3E8;
+      text-align: center;
+      font-size: 12px;
+      color: #D66D85;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mask-card-item.done {
+      background: var(--theme-green-light);
+      border-color: var(--theme-green);
+      color: var(--theme-green-dark);
+    }
+
+    .teeth-whitening-bar {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding: 8px;
+      background: #FAF9F6;
+      border-radius: 10px;
+    }
+
+    .tooth-step {
+      font-size: 16px;
+      opacity: 0.4;
+      transition: all 0.3s;
+    }
+
+    .tooth-step.active {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+
+    .timer-display {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--theme-green-dark);
+      text-align: center;
+      margin: 8px 0;
+      letter-spacing: 1px;
+    }
+
+    .outdoor-time-select {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .time-slot-card {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-color);
+      background: #FFFFFF;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .time-slot-card.active {
+      border-color: var(--theme-green);
+      background: var(--theme-green-light);
+    }
+
+    .landscape-svg-box {
+      margin-top: 8px;
+      height: 60px;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #FFE8D6 0%, #FFF3E6 100%);
+    }
+
+    .baby-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .baby-tag {
+      padding: 4px 10px;
+      border-radius: 14px;
+      background: #FFF7ED;
+      border: 1px solid #FFEDD5;
+      font-size: 11px;
+      color: #C2410C;
+      cursor: pointer;
+    }
+
+    .baby-tag.selected {
+      background: var(--theme-green);
+      color: #FFFFFF;
+      border-color: var(--theme-green);
+    }
+
+    .countdown-card-box {
+      background: linear-gradient(135deg, #FFF9F2 0%, #FAF0E4 100%);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 8px;
+      text-align: center;
+      border: 1px solid #F5E4D2;
+    }
+
+    .countdown-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: #D97706;
+      margin: 4px 0;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 320px;
+      background: var(--bg-apricot);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #333333;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: #FFFFFF;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .form-select-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .radio-btn {
+      flex: 1;
+      padding: 8px;
+      text-align: center;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-color);
+      background: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .radio-btn.selected {
+      border-color: var(--theme-green);
+      background: var(--theme-green-light);
+      color: var(--theme-green-dark);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-modal-cancel {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      background: #EAE5DE;
+      color: #666666;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-modal-confirm {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      background: var(--theme-green);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toast-popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      background: #FFFFFF;
+      padding: 20px 24px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
+      text-align: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 2px solid var(--theme-green);
+    }
+
+    .toast-popup.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .toast-icon {
+      font-size: 38px;
+      margin-bottom: 8px;
+    }
+
+    .toast-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--theme-green-dark);
+    }
+
+    .toast-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-title-badge">
+      <div class="app-avatar">🐱</div>
+      <div style="display:flex; flex-direction:column;"><span class="app-header-title" style="font-size:15px; font-weight:bold; color:#4A7C59;">❤我的日常生活</span><span style="font-size:10px; color:#888; font-weight:normal;">幸福是为之努力的事情，而不是坐享其成的事情。</span></div>
+    </div>
+    <div class="app-header-date" id="currentDateDisplay">----年--月--日</div>
+  </header>
+
+  <div class="main-container">
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-header" style="padding-bottom:8px; border-bottom:1px solid #E8E0D7;"><div style="font-size:15px; font-weight:bold; color:#4A7C59;">❤我的日常生活</div><div style="font-size:11px; color:#666; font-weight:normal; margin-top:2px;">幸福是为之努力的事情，而不是坐享其成的事情。</div></div>
+        <div class="task-list" id="taskListContainer"></div>
+      </div>
+      <div class="sidebar-actions">
+        <button class="btn-action" onclick="openAddModal()">➕ 新增任务</button>
+        <button class="btn-action" onclick="openEditModal()">✏️ 编辑任务</button>
+        <button class="btn-action" onclick="deleteActiveTask()">🗑️ 删除任务</button>
+      </div>
+    </aside>
+
+    <main class="content-area">
+      <div class="task-header-card">
+        <div class="task-header-title">
+          <span id="activeTaskTitle">古法健身操</span>
+        </div>
+        <span class="cycle-badge" id="activeTaskCycleBadge">每日打卡</span>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <div class="card-title-icon">💡</div>
+          <span>今日打卡提示</span>
+        </div>
+        <div class="tip-text" id="activeTaskTip">
+          顺应时节，晨起舒展筋骨，坚持锻炼，积蓄蓬勃健康能量~
+        </div>
+      </div>
+
+      <div class="card motto-card">
+        <div class="motto-quote" id="activeTaskMotto">
+          "身体是灵魂的神殿，每一天的锤炼都是对美好生活的致敬。"
+        </div>
+        <div class="motto-author">— 每日打卡箴言</div>
+      </div>
+
+      <div class="card">
+        <div class="status-row">
+          <div class="card-title" style="margin-bottom: 0;">
+            <div class="card-title-icon">🎯</div>
+            <span>打卡详情</span>
+          </div>
+          <span class="status-tag pending" id="activeTaskStatusTag">待完成</span>
+        </div>
+
+        <div id="customTaskRichContainer"></div>
+
+        <button class="btn-checkin" id="mainCheckinBtn" onclick="toggleActiveTaskCheckin()">
+          <span>今日完成打卡</span>
+        </button>
+
+        <textarea class="remark-input" id="activeTaskRemark" rows="2" placeholder="填写今日完成心得或备注..." oninput="saveActiveTaskRemark()"></textarea>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="taskModalOverlay">
+    <div class="modal-card">
+      <div class="modal-title" id="modalTitleText">新增打卡任务</div>
+      <div class="form-group">
+        <label class="form-label">任务名称</label>
+        <input type="text" class="form-input" id="modalTaskNameInput" placeholder="请输入任务名称...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">打卡周期</label>
+        <div class="form-select-group">
+          <div class="radio-btn selected" id="radioDaily" onclick="selectCycle('daily')">每日打卡</div>
+          <div class="radio-btn" id="radioWeekly" onclick="selectCycle('weekly')">每周打卡</div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-modal-cancel" onclick="closeModal()">取消</button>
+        <button class="btn-modal-confirm" onclick="saveTaskModal()">确认保存</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-popup" id="toastPopup">
+    <div class="toast-icon" id="toastIcon">🎉</div>
+    <div class="toast-text" id="toastText">今日全部任务打卡完成！</div>
+    <div class="toast-sub" id="toastSub">真棒，继续保持好习惯~</div>
+  </div>
+
+  <script>
+    const DEFAULT_TASKS = [
+      { id: 'task-1', name: '古法健身操', cycle: 'daily', completed: false, tip: '顺应时节，晨起舒展筋骨，坚持锻炼，积蓄蓬勃健康能量~', motto: '"身体是灵魂的神殿，每一天的锤炼都是对美好生活的致敬。"', remark: '', weeklyGoal: 3, weeklyCount: 1 },
+      { id: 'task-2', name: '咕咚喝水', cycle: 'daily', completed: false, tip: '水分是代谢的源泉，按时补水，保持身体水润活力💧', motto: '"咕咚咕咚，每一口清水都是给身体细胞的温暖滋养。"', remark: '', targetWater: 1600, currentWater: 600, waterLogs: [{ time: '08:30', amount: 300 }, { time: '11:15', amount: 300 }] },
+      { id: 'task-3', name: '认真洗头', cycle: 'daily', completed: false, tip: '每周精细清洗头皮，享受泡沫按摩的放松时光✨', motto: '"柔顺亮泽的秀发，来自每一次对头皮的悉心呵护。"', remark: '', scalpCareDone: true },
+      { id: 'task-4', name: '好好护肤', cycle: 'daily', completed: false, tip: '每周敷1-2次面膜，补充水份，肌肤水嫩光采美美哒~🌸', motto: '"爱护肌肤就是爱护自己，今天也是光彩照人的一天！"', remark: '', masksThisWeek: 1 },
+      { id: 'task-5', name: '三分钟刷牙', cycle: 'daily', completed: false, tip: '仔细刷够3分钟，巴氏刷牙法护齿，绽放自信洁白笑容🦷', motto: '"健康的牙齿，是通往清爽喜悦生活的金钥匙。"', remark: '', whiteningDay: 4, timerSeconds: 180, timerRunning: false },
+      { id: 'task-6', name: '每周户外', cycle: 'weekly', completed: false, tip: '每周打卡2次户外，感受晨曦与夕阳的大自然美好风光🌿', motto: '"走出房间，将心灵沉浸在阳光与清风的怀抱里。"', remark: '', weeklyOutdoorGoal: 2, weeklyOutdoorCount: 1, selectedTimeSlot: 'morning' },
+      { id: 'task-7', name: '宝宝早教', cycle: 'daily', completed: false, tip: '用心陪伴宝宝，练习抓握与翻身，探索大千世界👶', motto: '"陪伴是最好的教育，与宝宝共同度过纯真快乐的每一刻。"', remark: '', selectedActivities: ['做操', '练习抓握'] },
+      { id: 'task-8', name: '坚持母乳', cycle: 'daily', completed: false, tip: '180天母乳喂养目标倒计时，为宝宝筑牢天然免疫屏障🍼', motto: '"最甜蜜的牵绊，是母乳带给宝宝温暖充沛的爱与安宁。"', remark: '', totalDays: 180, completedDays: 107 }
+    ];
+
+    let tasks = [];
+    let activeTaskId = 'task-1';
+    let modalMode = 'add';
+    let modalCycle = 'daily';
+    let timerInterval = null;
+
+    const STORAGE_KEY_TASKS = 'quark_workbench_tasks_v2';
+    const STORAGE_KEY_LAST_DAILY = 'quark_workbench_last_daily_date';
+    const STORAGE_KEY_LAST_WEEK = 'quark_workbench_last_week_str';
+
+    function initApp() {
+      renderDateHeader();
+      loadTasksFromStorage();
+      checkAutoResets();
+      renderSidebar();
+      renderRightContent();
+    }
+
+    function renderDateHeader() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth() + 1;
+      const date = now.getDate();
+      const days = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+      const dayName = days[now.getDay()];
+      document.getElementById('currentDateDisplay').innerText = year + '年' + month + '月' + date + '日 · ' + dayName;
+    }
+
+    function checkAutoResets() {
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const lastDaily = localStorage.getItem(STORAGE_KEY_LAST_DAILY);
+      const now = new Date();
+      const currentWeekStr = now.getFullYear() + '-W' + getWeekNumber(now);
+      const lastWeek = localStorage.getItem(STORAGE_KEY_LAST_WEEK);
+      let updated = false;
+
+      if (lastDaily && lastDaily !== todayStr) {
+        tasks.forEach(t => {
+          if (t.cycle === 'daily') {
+            t.completed = false;
+            if (t.id === 'task-2') { t.currentWater = 0; t.waterLogs = []; }
+          }
+        });
+        updated = true;
+      }
+      localStorage.setItem(STORAGE_KEY_LAST_DAILY, todayStr);
+
+      if (lastWeek && lastWeek !== currentWeekStr) {
+        tasks.forEach(t => {
+          if (t.cycle === 'weekly') {
+            t.completed = false;
+            if (t.id === 'task-6') t.weeklyOutdoorCount = 0;
+          }
+          if (t.id === 'task-1') t.weeklyCount = 0;
+          if (t.id === 'task-4') t.masksThisWeek = 0;
+        });
+        updated = true;
+      }
+      localStorage.setItem(STORAGE_KEY_LAST_WEEK, currentWeekStr);
+
+      if (updated) saveTasksToStorage();
+    }
+
+    function getWeekNumber(d) {
+      d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+      d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+      const yearStart = new Date(Date.UTC(d.getUTCFullYear(),0,1));
+      return Math.ceil((((d - yearStart) / 86400000) + 1)/7);
+    }
+
+    function loadTasksFromStorage() {
+      const saved = localStorage.getItem(STORAGE_KEY_TASKS);
+      if (saved) {
+        try { tasks = JSON.parse(saved); } catch (e) { tasks = DEFAULT_TASKS; }
+      } else {
+        tasks = DEFAULT_TASKS;
+        saveTasksToStorage();
+      }
+      if (tasks.length > 0 && !tasks.find(t => t.id === activeTaskId)) {
+        activeTaskId = tasks[0].id;
+      }
+    }
+
+    function saveTasksToStorage() {
+      localStorage.setItem(STORAGE_KEY_TASKS, JSON.stringify(tasks));
+    }
+
+    function renderSidebar() {
+      const container = document.getElementById('taskListContainer');
+      container.innerHTML = '';
+      tasks.forEach(task => {
+        const item = document.createElement('div');
+        item.className = 'sidebar-item ' + (task.id === activeTaskId ? 'active' : '');
+        item.onclick = (e) => {
+          if (!e.target.closest('.checkbox')) {
+            activeTaskId = task.id;
+            renderSidebar();
+            renderRightContent();
+          }
+        };
+
+        const checkbox = document.createElement('div');
+        checkbox.className = 'checkbox ' + (task.completed ? 'checked' : '');
+        checkbox.onclick = (e) => {
+          e.stopPropagation();
+          toggleTaskCheckin(task.id);
+        };
+        checkbox.innerHTML = task.completed ? '<span class="checkbox-icon">✓</span>' : '';
+
+        const info = document.createElement('div');
+        info.className = 'sidebar-task-info';
+
+        const name = document.createElement('span');
+        name.className = 'sidebar-task-name ' + (task.completed ? 'completed' : '');
+        name.innerText = task.name;
+
+        const cycle = document.createElement('span');
+        cycle.className = 'sidebar-task-cycle';
+        cycle.innerText = task.cycle === 'daily' ? '每日打卡' : '每周打卡';
+
+        info.appendChild(name);
+        info.appendChild(cycle);
+        item.appendChild(checkbox);
+        item.appendChild(info);
+        container.appendChild(item);
+      });
+    }
+
+    function toggleTaskCheckin(taskId) {
+      const task = tasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      task.completed = !task.completed;
+      if (task.id === 'task-1' && task.completed && task.weeklyCount < task.weeklyGoal) {
+        task.weeklyCount = Math.min(task.weeklyGoal, task.weeklyCount + 1);
+      }
+      if (task.id === 'task-6' && task.completed && task.weeklyOutdoorCount < task.weeklyOutdoorGoal) {
+        task.weeklyOutdoorCount = Math.min(task.weeklyOutdoorGoal, task.weeklyOutdoorCount + 1);
+      }
+
+      saveTasksToStorage();
+      renderSidebar();
+      if (taskId === activeTaskId) renderRightContent();
+      checkCelebrations(task);
+    }
+
+    function toggleActiveTaskCheckin() {
+      toggleTaskCheckin(activeTaskId);
+    }
+
+    function checkCelebrations(triggeredTask) {
+      if (triggeredTask.id === 'task-6' && triggeredTask.completed) {
+        showToast('✅ 本周户外任务已完成！', '阳光与清风伴你拥有好心情~');
+        return;
+      }
+      const dailyTasks = tasks.filter(t => t.cycle === 'daily');
+      const allDailyDone = dailyTasks.every(t => t.completed);
+      if (allDailyDone && dailyTasks.length > 0 && triggeredTask.completed) {
+        showToast('🎉 今日全部任务打卡完成！', '你太优秀啦，好好享受美好的时光吧~');
+      }
+    }
+
+    function showToast(title, sub) {
+      const popup = document.getElementById('toastPopup');
+      document.getElementById('toastText').innerText = title;
+      document.getElementById('toastSub').innerText = sub;
+      popup.classList.add('show');
+      setTimeout(() => { popup.classList.remove('show'); }, 2500);
+    }
+
+    function renderRightContent() {
+      const task = tasks.find(t => t.id === activeTaskId);
+      if (!task) return;
+
+      document.getElementById('activeTaskTitle').innerText = task.name;
+      document.getElementById('activeTaskCycleBadge').innerText = task.cycle === 'daily' ? '每日打卡' : '本周需打卡';
+      document.getElementById('activeTaskTip').innerText = task.tip || '坚持打卡，成就更好的自己~';
+      document.getElementById('activeTaskMotto').innerText = task.motto || '"不积跬步，无以至千里。"';
+      document.getElementById('activeTaskRemark').value = task.remark || '';
+
+      const statusTag = document.getElementById('activeTaskStatusTag');
+      const mainBtn = document.getElementById('mainCheckinBtn');
+
+      if (task.completed) {
+        statusTag.className = 'status-tag done';
+        statusTag.innerText = '已打卡完成';
+        mainBtn.className = 'btn-checkin done';
+        mainBtn.innerHTML = '<span>已完成打卡 (点击可取消)</span>';
+      } else {
+        statusTag.className = 'status-tag pending';
+        if (task.cycle === 'weekly' && task.weeklyOutdoorGoal) {
+          const remaining = Math.max(0, task.weeklyOutdoorGoal - task.weeklyOutdoorCount);
+          statusTag.innerText = '本周剩余需打卡: ' + remaining + '次';
+        } else {
+          statusTag.innerText = '待完成';
+        }
+        mainBtn.className = 'btn-checkin';
+        mainBtn.innerHTML = '<span>今日完成打卡</span>';
+      }
+
+      renderCustomDetailView(task);
+    }
+
+    function renderCustomDetailView(task) {
+      const container = document.getElementById('customTaskRichContainer');
+      container.innerHTML = '';
+
+      if (task.id === 'task-1') {
+        container.innerHTML = \\\`
+          <div class="monk-box">
+            <svg class="monk-svg" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="45" fill="#FFE8D6"/>
+              <circle cx="50" cy="42" r="22" fill="#FFF0E6"/>
+              <path d="M28 42 C 28 20, 72 20, 72 42 Z" fill="#4A7C59"/>
+              <rect x="28" y="38" width="44" height="6" rx="3" fill="#B8D8C0"/>
+              <circle cx="42" cy="42" r="2.5" fill="#333"/>
+              <circle cx="58" cy="42" r="2.5" fill="#333"/>
+              <path d="M44 50 Q 50 55 56 50" stroke="#333" stroke-width="2" fill="none"/>
+              <circle cx="36" cy="46" r="3" fill="#FFB3B3" opacity="0.6"/>
+              <circle cx="64" cy="46" r="3" fill="#FFB3B3" opacity="0.6"/>
+              <path d="M 30 75 C 30 58, 70 58, 70 75 Z" fill="#8EB897"/>
+              <circle cx="50" cy="70" r="6" fill="#FCE7D0"/>
+            </svg>
+            <div style="flex:1;">
+              <div style="font-size: 13px; font-weight: 700; color: #4A7C59;">小一休禅意健身指导</div>
+              <div style="font-size: 11px; color: #666; margin-top: 2px;">"休息，休息一下~ 舒展开全身筋骨，一周坚持3次古法操！"</div>
+            </div>
+          </div>
+          <div style="margin-top: 10px;">
+            <div style="font-size: 12px; font-weight: 600; color: #555;">本周完成进度 (目标 3次/周):</div>
+            <div class="weekly-stamps">
+              <div class="stamp-item \\\${task.weeklyCount >= 1 ? 'active' : ''}">第1次 \\\${task.weeklyCount >= 1 ? '✓' : ''}</div>
+              <div class="stamp-item \\\${task.weeklyCount >= 2 ? 'active' : ''}">第2次 \\\${task.weeklyCount >= 2 ? '✓' : ''}</div>
+              <div class="stamp-item \\\${task.weeklyCount >= 3 ? 'active' : ''}">第3次 \\\${task.weeklyCount >= 3 ? '✓' : ''}</div>
+            </div>
+          </div>
+        \\\`;
+      } 
+      else if (task.id === 'task-2') {
+        const pct = Math.min(100, Math.round((task.currentWater / task.targetWater) * 100));
+        container.innerHTML = \\\`
+          <div class="water-progress-box">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A7C59" stroke-width="2">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                </svg>
+                <span style="font-size:13px; font-weight:700; color:#3A6B48;">今日喝水进度</span>
+              </div>
+              <span style="font-size:12px; font-weight:700; color:#4A7C59;">\\\${task.currentWater} / \\\${task.targetWater} ml (\\\${pct}%)</span>
+            </div>
+            <div class="water-bar-bg">
+              <div class="water-bar-fill" style="width: \\\${pct}%;"></div>
+            </div>
+            <div class="quick-water-btns">
+              <button class="btn-water" onclick="addWater(200)">+200ml 🥛</button>
+              <button class="btn-water" onclick="addWater(300)">+300ml ☕</button>
+              <button class="btn-water" onclick="addWater(500)">+500ml 💧</button>
+            </div>
+            \\\${task.waterLogs && task.waterLogs.length > 0 ? \\\`
+              <div style="margin-top:8px; font-size:11px; color:#777;">
+                最新打卡记录: \\\${task.waterLogs.slice(-2).map(l => l.time + ' (+' + l.amount + 'ml)').join(' · ')}
+              </div>
+            \\\` : ''}
+          </div>
+        \\\`;
+      }
+      else if (task.id === 'task-3') {
+        container.innerHTML = \\\`
+          <div class="scalp-care-list">
+            <div style="font-size:12px; font-weight:700; color:#4A7C59; margin-bottom:2px;">💆‍♀️ 本周头皮深层护理指南：</div>
+            <div class="care-item"><span>1. 水温调节至 37℃ 接近体温预洗</span></div>
+            <div class="care-item"><span>2. 洗发水打出丰盈泡沫，用指腹轻柔按摩头皮</span></div>
+            <div class="care-item"><span>3. 彻底冲洗干净，吹发前涂抹护发精油</span></div>
+          </div>
+          <div style="margin-top:8px; background:#FAF6F0; padding:8px 10px; border-radius:8px; font-size:11px; color:#6B5E52; text-align:center;">
+            ✨ 养出蓬松秀发，头皮清爽，发丝自然顺滑~
+          </div>
+        \\\`;
+      }
+      else if (task.id === 'task-4') {
+        const maskCount = task.masksThisWeek || 0;
+        container.innerHTML = \\\`
+          <div style="font-size:12px; font-weight:700; color:#D66D85;">🌸 美美哒本周面膜补水计划</div>
+          <div class="mask-grid">
+            <div class="mask-card-item \\\${maskCount >= 1 ? 'done' : ''}" onclick="toggleMaskCount(1)">
+              第 1 次面膜 \\\${maskCount >= 1 ? '✓ 已敷' : '+ 打卡'}
+            </div>
+            <div class="mask-card-item \\\${maskCount >= 2 ? 'done' : ''}" onclick="toggleMaskCount(2)">
+              第 2 次面膜 \\\${maskCount >= 2 ? '✓ 已敷' : '+ 打卡'}
+            </div>
+          </div>
+          <div style="margin-top:8px; font-size:11px; color:#888; text-align:center;">
+            水润养肤，皮肤透亮，心情美美哒 ✨
+          </div>
+        \\\`;
+      }
+      else if (task.id === 'task-5') {
+        const day = task.whiteningDay || 1;
+        container.innerHTML = \\\`
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; color:#4A7C59;">
+              <span>🦷 牙齿渐白打卡效果 (7日美白阶梯)</span>
+              <span>第 \\\${day} / 7 阶</span>
+            </div>
+            <div class="teeth-whitening-bar">
+              <span class="tooth-step \\\${day>=1?'active':''}">🦷</span>
+              <span class="tooth-step \\\${day>=2?'active':''}">✨</span>
+              <span class="tooth-step \\\${day>=3?'active':''}">🦷</span>
+              <span class="tooth-step \\\${day>=4?'active':''}">✨</span>
+              <span class="tooth-step \\\${day>=5?'active':''}">🦷</span>
+              <span class="tooth-step \\\${day>=6?'active':''}">✨</span>
+              <span class="tooth-step \\\${day>=7?'active':''}">💎</span>
+            </div>
+          </div>
+
+          <div style="margin-top:10px; background:#F4F9F5; padding:10px; border-radius:12px; text-align:center;">
+            <div style="font-size:11px; color:#555;">⏱️ 3分钟刷牙倒计时</div>
+            <div class="timer-display" id="brushTimerDisplay">\\\${formatTime(task.timerSeconds || 180)}</div>
+            <div style="display:flex; justify-content:center; gap:8px;">
+              <button class="btn-water" style="flex:none; padding:4px 14px;" onclick="toggleBrushTimer()">
+                \\\${task.timerRunning ? '暂停' : '开始刷牙'}
+              </button>
+              <button class="btn-water" style="flex:none; padding:4px 10px; background:#F0EBE1;" onclick="resetBrushTimer()">重置</button>
+            </div>
+          </div>
+        \\\`;
+      }
+      else if (task.id === 'task-6') {
+        const isMorning = task.selectedTimeSlot === 'morning';
+        container.innerHTML = \\\`
+          <div style="font-size:12px; font-weight:700; color:#4A7C59;">🌅 户外时光选择 (每周打卡2次)：</div>
+          <div class="outdoor-time-select">
+            <div class="time-slot-card \\\${isMorning ? 'active' : ''}" onclick="selectOutdoorSlot('morning')">
+              <div style="font-size:16px;">🌅</div>
+              <div style="font-size:12px; font-weight:700; color:#333;">清晨户外</div>
+              <div style="font-size:10px; color:#777;">06:00 - 09:00</div>
+            </div>
+            <div class="time-slot-card \\\${!isMorning ? 'active' : ''}" onclick="selectOutdoorSlot('evening')">
+              <div style="font-size:16px;">🌇</div>
+              <div style="font-size:12px; font-weight:700; color:#333;">夕阳漫步</div>
+              <div style="font-size:10px; color:#777;">17:00 - 19:00</div>
+            </div>
+          </div>
+          <div class="landscape-svg-box">
+            \\\${isMorning ? \\\`
+              <svg width="100%" height="100%" viewBox="0 0 300 60">
+                <rect width="300" height="60" fill="#FFE8D6"/>
+                <circle cx="150" cy="40" r="22" fill="#FFC09F"/>
+                <path d="M 0 50 Q 80 35 160 50 T 300 50 L 300 60 L 0 60 Z" fill="#B8D8C0"/>
+                <text x="150" y="25" font-size="11" fill="#D97736" font-weight="bold" text-anchor="middle">晨光熹微 · 拥抱清新空气</text>
+              </svg>
+            \\\` : \\\`
+              <svg width="100%" height="100%" viewBox="0 0 300 60">
+                <rect width="300" height="60" fill="#FCE7D0"/>
+                <circle cx="210" cy="45" r="20" fill="#F48C06"/>
+                <path d="M 0 48 Q 100 38 200 48 T 300 48 L 300 60 L 0 60 Z" fill="#789B84"/>
+                <text x="150" y="25" font-size="11" fill="#C05621" font-weight="bold" text-anchor="middle">晚霞余晖 · 享受惬意漫步</text>
+              </svg>
+            \\\`}
+          </div>
+        \\\`;
+      }
+      else if (task.id === 'task-7') {
+        const selected = task.selectedActivities || [];
+        const tags = ['做操', '练习抓握', '练习翻身', '听音乐', '亲子绘本', '语言互动'];
+        container.innerHTML = \\\`
+          <div style="font-size:12px; font-weight:700; color:#C2410C;">👶 今日早教训练项目 (点击记录)：</div>
+          <div class="baby-tags">
+            \\\${tags.map(t => \\\`
+              <div class="baby-tag \\\${selected.includes(t) ? 'selected' : ''}" onclick="toggleBabyTag('\\\${t}')">
+                \\\${t} \\\${selected.includes(t) ? '✓' : ''}
+              </div>
+            \\\`).join('')}
+          </div>
+          <div style="margin-top:8px; font-size:11px; color:#777;">
+            已选择: \\\${selected.length > 0 ? selected.join(', ') : '暂未勾选项目'}
+          </div>
+        \\\`;
+      }
+      else if (task.id === 'task-8') {
+        const total = task.totalDays || 180;
+        const done = task.completedDays || 107;
+        const remain = Math.max(0, total - done);
+        const pct = Math.round((done / total) * 100);
+
+        container.innerHTML = \\\`
+          <div class="countdown-card-box">
+            <div style="font-size:12px; font-weight:700; color:#854D0E;">🍼 母乳喂养 180 天陪伴计划</div>
+            <div class="countdown-num">\\\${done} <span style="font-size:14px; font-weight:500;">/ \\\${total} 天</span></div>
+            <div style="font-size:11px; color:#B45309; font-weight:600;">已完成 \\\${pct}% · 剩余 \\\${remain} 天</div>
+            <div class="water-bar-bg" style="background:#FDE68A; margin-top:8px;">
+              <div class="water-bar-fill" style="width: \\\${pct}%; background: linear-gradient(90deg, #F59E0B, #D97706);"></div>
+            </div>
+          </div>
+        \\\`;
+      }
+    }
+
+    function saveActiveTaskRemark() {
+      const task = tasks.find(t => t.id === activeTaskId);
+      if (task) {
+        task.remark = document.getElementById('activeTaskRemark').value;
+        saveTasksToStorage();
+      }
+    }
+
+    function addWater(amount) {
+      const task = tasks.find(t => t.id === 'task-2');
+      if (task) {
+        task.currentWater = (task.currentWater || 0) + amount;
+        const now = new Date();
+        const timeStr = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+        task.waterLogs = task.waterLogs || [];
+        task.waterLogs.push({ time: timeStr, amount: amount });
+        if (task.currentWater >= task.targetWater && !task.completed) {
+          task.completed = true;
+          checkCelebrations(task);
+        }
+        saveTasksToStorage();
+        renderSidebar();
+        renderRightContent();
+      }
+    }
+
+    function toggleMaskCount(num) {
+      const task = tasks.find(t => t.id === 'task-4');
+      if (task) {
+        task.masksThisWeek = num;
+        if (task.masksThisWeek >= 1 && !task.completed) {
+          task.completed = true;
+        }
+        saveTasksToStorage();
+        renderSidebar();
+        renderRightContent();
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    }
+
+    function toggleBrushTimer() {
+      const task = tasks.find(t => t.id === 'task-5');
+      if (!task) return;
+      task.timerRunning = !task.timerRunning;
+      if (task.timerRunning) {
+        if (!task.timerSeconds || task.timerSeconds <= 0) task.timerSeconds = 180;
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+          if (task.timerSeconds > 0) {
+            task.timerSeconds--;
+            const el = document.getElementById('brushTimerDisplay');
+            if (el) el.innerText = formatTime(task.timerSeconds);
+          } else {
+            task.timerRunning = false;
+            clearInterval(timerInterval);
+            task.completed = true;
+            task.whiteningDay = Math.min(7, (task.whiteningDay || 1) + 1);
+            saveTasksToStorage();
+            renderSidebar();
+            renderRightContent();
+            showToast('🦷 3分钟刷牙完成！', '牙齿又洁白健康了一点点~');
+          }
+        }, 1000);
+      } else {
+        clearInterval(timerInterval);
+      }
+      renderRightContent();
+    }
+
+    function resetBrushTimer() {
+      const task = tasks.find(t => t.id === 'task-5');
+      if (task) {
+        task.timerRunning = false;
+        clearInterval(timerInterval);
+        task.timerSeconds = 180;
+        renderRightContent();
+      }
+    }
+
+    function selectOutdoorSlot(slot) {
+      const task = tasks.find(t => t.id === 'task-6');
+      if (task) {
+        task.selectedTimeSlot = slot;
+        saveTasksToStorage();
+        renderRightContent();
+      }
+    }
+
+    function toggleBabyTag(tag) {
+      const task = tasks.find(t => t.id === 'task-7');
+      if (task) {
+        task.selectedActivities = task.selectedActivities || [];
+        const idx = task.selectedActivities.indexOf(tag);
+        if (idx >= 0) task.selectedActivities.splice(idx, 1);
+        else task.selectedActivities.push(tag);
+        saveTasksToStorage();
+        renderRightContent();
+      }
+    }
+
+    function openAddModal() {
+      modalMode = 'add';
+      document.getElementById('modalTitleText').innerText = '➕ 新增打卡任务';
+      document.getElementById('modalTaskNameInput').value = '';
+      selectCycle('daily');
+      document.getElementById('taskModalOverlay').classList.add('show');
+    }
+
+    function openEditModal() {
+      const task = tasks.find(t => t.id === activeTaskId);
+      if (!task) return;
+      modalMode = 'edit';
+      document.getElementById('modalTitleText').innerText = '✏️ 编辑任务';
+      document.getElementById('modalTaskNameInput').value = task.name;
+      selectCycle(task.cycle || 'daily');
+      document.getElementById('taskModalOverlay').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('taskModalOverlay').classList.remove('show');
+    }
+
+    function selectCycle(cycle) {
+      modalCycle = cycle;
+      const dailyBtn = document.getElementById('radioDaily');
+      const weeklyBtn = document.getElementById('radioWeekly');
+      if (cycle === 'daily') {
+        dailyBtn.className = 'radio-btn selected';
+        weeklyBtn.className = 'radio-btn';
+      } else {
+        dailyBtn.className = 'radio-btn';
+        weeklyBtn.className = 'radio-btn selected';
+      }
+    }
+
+    function saveTaskModal() {
+      const nameInput = document.getElementById('modalTaskNameInput').value.trim();
+      if (!nameInput) { alert('请输入任务名称'); return; }
+      if (modalMode === 'add') {
+        const newTask = {
+          id: 'custom-task-' + Date.now(),
+          name: nameInput,
+          cycle: modalCycle,
+          completed: false,
+          tip: '持之以恒，终有收获！',
+          motto: '"每一次付出，都是向着理想目标的迈进。"',
+          remark: ''
+        };
+        tasks.push(newTask);
+        activeTaskId = newTask.id;
+      } else {
+        const task = tasks.find(t => t.id === activeTaskId);
+        if (task) {
+          task.name = nameInput;
+          task.cycle = modalCycle;
+        }
+      }
+      saveTasksToStorage();
+      closeModal();
+      renderSidebar();
+      renderRightContent();
+    }
+
+    function deleteActiveTask() {
+      const task = tasks.find(t => t.id === activeTaskId);
+      if (!task) return;
+      if (confirm('确定要删除任务【' + task.name + '】吗？')) {
+        tasks = tasks.filter(t => t.id !== activeTaskId);
+        if (tasks.length > 0) activeTaskId = tasks[0].id;
+        saveTasksToStorage();
+        renderSidebar();
+        renderRightContent();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('./sw.js').then(function(reg) {
+          console.log('ServiceWorker registered with scope:', reg.scope);
+        }).catch(function(err) {
+          console.log('ServiceWorker registration failed:', err);
+        });
+      });
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "❤我的日常生活",
+  "short_name": "我的日常生活",
+  "description": "幸福是为之努力的事情，而不是坐享其成的事情。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFF3E6",
+  "theme_color": "#FFF3E6",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
