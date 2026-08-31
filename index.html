@@ -781,7 +781,7 @@
     <main class="content-area">
       <div class="task-header-card">
         <div class="task-header-title">
-          <span id="activeTaskTitle">古法健身操</span>
+          <span id="activeTaskTitle">1.古法健身操</span>
         </div>
         <span class="cycle-badge" id="activeTaskCycleBadge">每日打卡</span>
       </div>
@@ -852,14 +852,14 @@
 
   <script>
     const DEFAULT_TASKS = [
-      { id: 'task-1', name: '古法健身操', cycle: 'daily', completed: false, tip: '顺应时节，晨起舒展筋骨，坚持锻炼，积蓄蓬勃健康能量~', motto: '"身体是灵魂的神殿，每一天的锤炼都是对美好生活的致敬。"', remark: '', weeklyGoal: 3, weeklyCount: 1 },
-      { id: 'task-2', name: '咕咚喝水', cycle: 'daily', completed: false, tip: '水分是代谢的源泉，按时补水，保持身体水润活力💧', motto: '"咕咚咕咚，每一口清水都是给身体细胞的温暖滋养。"', remark: '', targetWater: 1600, currentWater: 600, waterLogs: [{ time: '08:30', amount: 300 }, { time: '11:15', amount: 300 }] },
-      { id: 'task-3', name: '认真洗头', cycle: 'daily', completed: false, tip: '每周精细清洗头皮，享受泡沫按摩的放松时光✨', motto: '"柔顺亮泽的秀发，来自每一次对头皮的悉心呵护。"', remark: '', scalpCareDone: true },
-      { id: 'task-4', name: '好好护肤', cycle: 'daily', completed: false, tip: '每周敷1-2次面膜，补充水份，肌肤水嫩光采美美哒~🌸', motto: '"爱护肌肤就是爱护自己，今天也是光彩照人的一天！"', remark: '', masksThisWeek: 1 },
-      { id: 'task-5', name: '三分钟刷牙', cycle: 'daily', completed: false, tip: '仔细刷够3分钟，巴氏刷牙法护齿，绽放自信洁白笑容🦷', motto: '"健康的牙齿，是通往清爽喜悦生活的金钥匙。"', remark: '', whiteningDay: 4, timerSeconds: 180, timerRunning: false },
-      { id: 'task-6', name: '每周户外', cycle: 'weekly', completed: false, tip: '每周打卡2次户外，感受晨曦与夕阳的大自然美好风光🌿', motto: '"走出房间，将心灵沉浸在阳光与清风的怀抱里。"', remark: '', weeklyOutdoorGoal: 2, weeklyOutdoorCount: 1, selectedTimeSlot: 'morning' },
-      { id: 'task-7', name: '宝宝早教', cycle: 'daily', completed: false, tip: '用心陪伴宝宝，练习抓握与翻身，探索大千世界👶', motto: '"陪伴是最好的教育，与宝宝共同度过纯真快乐的每一刻。"', remark: '', selectedActivities: ['做操', '练习抓握'] },
-      { id: 'task-8', name: '坚持母乳', cycle: 'daily', completed: false, tip: '180天母乳喂养目标倒计时，为宝宝筑牢天然免疫屏障🍼', motto: '"最甜蜜的牵绊，是母乳带给宝宝温暖充沛的爱与安宁。"', remark: '', totalDays: 180, completedDays: 107 }
+      { id: 'task-1', name: '1.古法健身操', cycle: 'daily', completed: false, tip: '顺应时节，晨起舒展筋骨，坚持锻炼，积蓄蓬勃健康能量~', motto: '"身体是灵魂的神殿，每一天的锤炼都是对美好生活的致敬。"', remark: '', weeklyGoal: 3, weeklyCount: 1 },
+      { id: 'task-2', name: '2.咕咚喝水', cycle: 'daily', completed: false, tip: '水分是代谢的源泉，按时补水，保持身体水润活力💧', motto: '"咕咚咕咚，每一口清水都是给身体细胞的温暖滋养。"', remark: '', targetWater: 1600, currentWater: 600, waterLogs: [{ time: '08:30', amount: 300 }, { time: '11:15', amount: 300 }] },
+      { id: 'task-3', name: '3.认真洗头', cycle: 'daily', completed: false, tip: '每周精细清洗头皮，享受泡沫按摩的放松时光✨', motto: '"柔顺亮泽的秀发，来自每一次对头皮的悉心呵护。"', remark: '', scalpCareDone: true },
+      { id: 'task-4', name: '4.好好护肤', cycle: 'daily', completed: false, tip: '每周敷1-2次面膜，补充水份，肌肤水嫩光采美美哒~🌸', motto: '"爱护肌肤就是爱护自己，今天也是光彩照人的一天！"', remark: '', masksThisWeek: 1 },
+      { id: 'task-5', name: '5.三分钟刷牙', cycle: 'daily', completed: false, tip: '仔细刷够3分钟，巴氏刷牙法护齿，绽放自信洁白笑容🦷', motto: '"健康的牙齿，是通往清爽喜悦生活的金钥匙。"', remark: '', whiteningDay: 4, timerSeconds: 180, timerRunning: false },
+      { id: 'task-6', name: '6.每周户外', cycle: 'weekly', completed: false, tip: '每周打卡2次户外，感受晨曦与夕阳的大自然美好风光🌿', motto: '"走出房间，将心灵沉浸在阳光与清风的怀抱里。"', remark: '', weeklyOutdoorGoal: 2, weeklyOutdoorCount: 1, selectedTimeSlot: 'morning' },
+      { id: 'task-7', name: '7.宝宝早教', cycle: 'daily', completed: false, tip: '用心陪伴宝宝，练习抓握与翻身，探索大千世界👶', motto: '"陪伴是最好的教育，与宝宝共同度过纯真快乐的每一刻。"', remark: '', selectedActivities: ['做操', '练习抓握'] },
+      { id: 'task-8', name: '8.坚持母乳', cycle: 'daily', completed: false, tip: '180天母乳喂养目标倒计时，为宝宝筑牢天然免疫屏障🍼', motto: '"最甜蜜的牵绊，是母乳带给宝宝温暖充沛的爱与安宁。"', remark: '', totalDays: 180, completedDays: 107 }
     ];
 
     let tasks = [];
@@ -938,6 +938,24 @@
         try { tasks = JSON.parse(saved); } catch (e) { tasks = DEFAULT_TASKS; }
       } else {
         tasks = DEFAULT_TASKS;
+        saveTasksToStorage();
+      }
+      const nameMap = {
+        'task-1': '1.古法健身操',
+        'task-2': '2.咕咚喝水',
+        'task-3': '3.认真洗头',
+        'task-4': '4.好好护肤',
+        'task-5': '5.三分钟刷牙',
+        'task-6': '6.每周户外',
+        'task-7': '7.宝宝早教',
+        'task-8': '8.坚持母乳'
+      };
+      if (Array.isArray(tasks)) {
+        tasks.forEach(t => {
+          if (nameMap[t.id] && (!t.name || !t.name.match(/^\d+\./))) {
+            t.name = nameMap[t.id];
+          }
+        });
         saveTasksToStorage();
       }
       if (tasks.length > 0 && !tasks.find(t => t.id === activeTaskId)) {
